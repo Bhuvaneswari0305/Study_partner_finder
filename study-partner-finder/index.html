@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySync — College Study Partner Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- AUTH VIEW -->
+  <div id="auth-view" class="auth-screen">
+    <div class="auth-left">
+      <div class="brand-hero">
+        <div class="brand-logo-lg">
+          <span class="logo-icon">🎓</span>
+          <span>StudySync</span>
+        </div>
+        <h1>Find your ideal college study partner.</h1>
+        <p class="hero-sub">
+          Match with classmates who share your courses, study schedule, and learning style. Build study groups, schedule sessions, and track your academic progress together.
+        </p>
+        <div class="hero-features">
+          <div class="hero-feat">
+            <span class="feat-badge">✨</span>
+            <div>
+              <strong>Smart Compatibility Matching</strong>
+              <p>Ranked by shared courses, overlapping schedule slots, and study habits.</p>
+            </div>
+          </div>
+          <div class="hero-feat">
+            <span class="feat-badge">💬</span>
+            <div>
+              <strong>1-on-1 Chat & Study Groups</strong>
+              <p>Connect directly, share notes, and collaborate in course-based groups.</p>
+            </div>
+          </div>
+          <div class="hero-feat">
+            <span class="feat-badge">⏱️</span>
+            <div>
+              <strong>Scheduler & Pomodoro Tracker</strong>
+              <p>Plan library or virtual sessions and log your weekly study hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">Log In</button>
+          <button class="auth-tab" data-auth-tab="register">Register</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="auth-form">
+          <h2>Welcome back</h2>
+          <p class="muted">Sign in to your student account</p>
+
+          <div class="form-group">
+            <label for="login-email">College Email</label>
+            <input type="email" id="login-email" placeholder="alex.chen@university.edu" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" required />
+          </div>
+
+          <div id="login-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-full">Log In</button>
+
+          <div class="demo-divider"><span>or try instant demo</span></div>
+          <button type="button" id="demo-login-btn" class="btn btn-secondary btn-full">
+            🚀 Instant Demo Login (Alex Chen — CS Junior)
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" class="auth-form hidden">
+          <h2>Create Student Account</h2>
+          <p class="muted">Join your campus study network</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" placeholder="Jordan Taylor" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-year">Academic Year</label>
+              <select id="reg-year" required>
+                <option value="Freshman">Freshman</option>
+                <option value="Sophomore">Sophomore</option>
+                <option value="Junior" selected>Junior</option>
+                <option value="Senior">Senior</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">College Email</label>
+            <input type="email" id="reg-email" placeholder="jordan.t@university.edu" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-dept">Department</label>
+              <select id="reg-dept" required></select>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" placeholder="Min 6 characters" minlength="6" required />
+            </div>
+          </div>
+
+          <div id="register-error" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account & Set Up Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-view" class="app-shell hidden">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <span class="logo-icon">🎓</span>
+          <span>StudySync</span>
+        </div>
+        <button class="icon-btn mobile-only" id="close-sidebar-btn" title="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">🏠</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="discover">
+          <span class="nav-icon">🔍</span><span>Find Partners</span>
+        </button>
+        <button class="nav-item" data-page="requests">
+          <span class="nav-icon">🤝</span><span>Study Requests</span>
+          <span class="nav-badge hidden" id="nav-badge-requests">0</span>
+        </button>
+        <button class="nav-item" data-page="chat">
+          <span class="nav-icon">💬</span><span>Messages</span>
+          <span class="nav-badge hidden" id="nav-badge-chat">0</span>
+        </button>
+        <button class="nav-item" data-page="groups">
+          <span class="nav-icon">👥</span><span>Study Groups</span>
+        </button>
+        <button class="nav-item" data-page="schedule">
+          <span class="nav-icon">📅</span><span>Study Sessions</span>
+        </button>
+        <button class="nav-item" data-page="progress">
+          <span class="nav-icon">📈</span><span>Study Progress</span>
+        </button>
+        <button class="nav-item" data-page="profile">
+          <span class="nav-icon">🪪</span><span>My Profile</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙️</span><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card" id="sidebar-user-card">
+          <div class="avatar avatar-sm" id="sidebar-avatar">AC</div>
+          <div class="user-mini-info">
+            <div class="user-mini-name" id="sidebar-user-name">Alex Chen</div>
+            <div class="user-mini-meta" id="sidebar-user-meta">Computer Science</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-full" id="logout-btn">🚪 Log Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="open-sidebar-btn" title="Open menu">☰</button>
+          <h2 id="page-title">Dashboard</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="streak-pill" title="Current Study Streak">
+            🔥 <span id="topbar-streak">5</span> day streak
+          </div>
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="content-area">
+        <!-- Dynamic page content rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="icon-btn" id="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
